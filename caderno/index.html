@@ -1,0 +1,587 @@
+<!doctype html>
+<!--
+  EMFAL — Caderno de Notas (módulo do Super App)
+  © 2026 Pedro Ricardo Motta Mattos Fernandez (@pedror_motta). Todos os direitos reservados.
+  Uso autorizado na Escola Municipal Francisca Alves (EMFAL). Ver LICENSE.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caderno de Notas · EMFAL</title>
+<meta name="theme-color" content="#1F5C6B">
+<link rel="stylesheet" href="../tema.css">
+<style>
+:root{--azul:var(--emfal-primaria,#1F5C6B);--azul-esc:var(--emfal-primaria-esc,#164550);--azul-cl:var(--emfal-primaria-cl,#E3EFF1);--terra:var(--emfal-destaque,#C8613D);--terra-cl:var(--emfal-destaque-cl,#F6E1D8);--fundo:var(--emfal-fundo,#F5F1E8);--tinta:var(--emfal-tinta,#16202E);--suave:var(--emfal-suave,#4A5565);--borda:var(--emfal-borda,#D5DBE3);--erro:var(--emfal-erro,#B42318);--erro-cl:var(--emfal-erro-cl,#FDE8E6);--ok:var(--emfal-ok,#1B7F4B);--ok-cl:var(--emfal-ok-cl,#E3F4EA);--alerta:var(--emfal-alerta,#B45309);--alerta-cl:var(--emfal-alerta-cl,#FDF1E2)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--emfal-fonte,Inter,system-ui,sans-serif);background:var(--fundo);color:var(--tinta);font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:16px;color:inherit}
+[hidden]{display:none!important}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px;display:flex;flex-direction:column;gap:12px}
+.sync{position:sticky;top:0;z-index:20;padding:8px 14px;font-size:13px;font-weight:600;text-align:center;background:var(--ok-cl);color:var(--ok);border-bottom:1px solid rgba(0,0,0,.05)}
+.sync.pend{background:var(--alerta-cl);color:var(--alerta)}
+.sync.erro{background:var(--erro-cl);color:var(--erro)}
+.sync button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;font-size:13px;padding:0 0 0 6px}
+.card{background:#fff;border:1px solid #E4DDCF;border-radius:14px;padding:14px}
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.filtros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+label.c{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--suave)}
+select,input.t{height:44px;border:1px solid #C3CBD6;border-radius:10px;background:#fff;padding:0 10px;width:100%}
+select:focus,input:focus{outline:2px solid var(--azul);outline-offset:1px}
+.abas{display:flex;gap:6px;background:#fff;border:1px solid #E4DDCF;border-radius:12px;padding:4px}
+.abas button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--suave);cursor:pointer;font-size:15px}
+.abas button.on{background:var(--azul);color:#fff}
+.btn{min-height:44px;border-radius:11px;border:1.5px solid var(--azul);background:#fff;color:var(--azul);font-weight:600;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--azul);color:#fff}
+.btn.terra{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.perigo{border-color:var(--erro);color:var(--erro)}
+.btn:disabled{opacity:.55;cursor:default}
+.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linha .btn{flex:1}
+h2{font-size:17px;margin:4px 0 0;color:var(--azul-esc)}
+.sub{color:var(--suave);font-size:13px}
+.barra-pts{height:10px;border-radius:5px;background:var(--azul-cl);overflow:hidden;margin-top:8px}
+.barra-pts i{display:block;height:100%;background:var(--azul)}
+.barra-pts.mais i{background:var(--erro)}
+.ativ{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--borda);border-radius:12px;background:#fff;cursor:pointer;text-align:left;width:100%}
+.ativ:hover{border-color:var(--azul)}
+.ativ .v{margin-left:auto;text-align:right;white-space:nowrap}
+.ativ .v b{font-size:17px;color:var(--azul)}
+.lista{display:flex;flex-direction:column;gap:8px}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700}
+.chip.ok{background:var(--ok-cl);color:var(--ok)}
+.chip.err{background:var(--erro-cl);color:var(--erro)}
+.chip.al{background:var(--alerta-cl);color:var(--alerta)}
+.chip.az{background:var(--azul-cl);color:var(--azul-esc)}
+.aviso{background:var(--alerta-cl);border:1px solid #EBC59C;border-radius:12px;padding:10px 12px;font-size:14px;line-height:20px}
+.aviso.err{background:var(--erro-cl);border-color:#F1B5AE}
+.vazio{text-align:center;color:var(--suave);padding:22px 10px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .largo{grid-column:1/-1}
+.notas{display:flex;flex-direction:column}
+.nl{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #EEE8DC}
+.nl:last-child{border-bottom:0}
+.nl .n{flex:1;min-width:0;font-size:15px;line-height:19px}
+.nl .n small{display:block;color:var(--suave);font-size:12px}
+.nl input{width:84px;height:44px;text-align:center;border:1px solid #C3CBD6;border-radius:10px;font-size:18px;font-weight:600;background:#fff}
+.nl input.ruim{border-color:var(--erro);background:var(--erro-cl)}
+.nl input.feito{background:#FBFAF6}
+.nl input:disabled{background:#F1EFEA;color:var(--suave)}
+.tab{overflow:auto;border:1px solid var(--borda);border-radius:12px;background:#fff;max-height:70vh}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{padding:8px 9px;border-bottom:1px solid #EEE8DC;text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#FBFAF6;font-size:12px;color:var(--suave);font-weight:600;z-index:1;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+th:first-child{background:#FBFAF6;z-index:3}
+td.tot{font-weight:700;color:var(--azul-esc)}
+td.baixo{color:var(--erro);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(22,32,46,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.modal .caixa{background:#fff;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+@media(min-width:620px){.modal{align-items:center}.modal .caixa{border-radius:18px}}
+.modal h3{margin:0;font-size:18px;color:var(--azul-esc)}
+.codigo{font-size:34px;font-weight:700;letter-spacing:6px;text-align:center;color:var(--azul);background:var(--azul-cl);border-radius:12px;padding:12px}
+ol.passos{margin:0;padding-left:20px;line-height:22px;font-size:14.5px}
+.carga{position:fixed;inset:0;background:rgba(245,241,232,.8);display:flex;align-items:center;justify-content:center;font-weight:600;z-index:80}
+.assina{text-align:center;font-size:12px;color:var(--suave);opacity:.8;margin:8px 0 0}
+.assina a{font-weight:600;color:var(--azul);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="sync" id="sync" hidden></div>
+<main id="app"></main>
+<div class="carga" id="carga" hidden><span id="cargaMsg">Carregando…</span></div>
+<script src="config.js?v=1"></script>
+<script>
+'use strict';
+var CORRETOR_API = 'https://script.google.com/macros/s/AKfycbzCbPfrmF1AZhXP2xh0Se-mMQUJlWqbTkCZ8doxeNOsn5XHBE-2YMW-M6T4_R3BtBrF/exec';
+var API = String(window.CADERNO_API || '').trim();
+var COMPS = ['Língua Portuguesa', 'Matemática', 'Ciências', 'História', 'Geografia', 'Arte', 'Educação Física', 'Língua Inglesa', 'Regência (anos iniciais)'];
+var TIPOS = ['Atividade avaliativa', 'Prova', 'Trabalho', 'Diário de bordo', 'Provão trimestral', 'Outra'];
+var CFG_PADRAO = { pontos: { '1': 30, '2': 30, '3': 40 }, arred: '0.1', media: 60 };
+
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function jget(k, d) { try { var v = JSON.parse(lsGet(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+function carga(on, m) { $('#carga').hidden = !on; if (m) $('#cargaMsg').textContent = m; }
+function novoId() { var s = 'abcdefghijkmnpqrstuvwxyz23456789', r = ''; for (var i = 0; i < 10; i++) r += s.charAt(Math.floor(Math.random() * s.length)); return r; }
+function num(v, casas) {
+  if (v === null || v === undefined || v === '' || isNaN(v)) return '';
+  var c = casas == null ? 2 : casas;
+  return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: c });
+}
+function lerNum(s) { s = String(s == null ? '' : s).trim().replace(/\s/g, '').replace(',', '.'); if (s === '') return null; var n = Number(s); return isNaN(n) ? NaN : n; }
+function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function turmaNome(t) {
+  var m = /^FRC(IA|PA|AA)(\d)([MT])([A-Z])$/.exec(String(t || '').toUpperCase());
+  if (!m) return String(t || '');
+  return ({ IA: 0, PA: 3, AA: 6 }[m[1]] + Number(m[2])) + 'º ' + m[4] + (m[3] === 'M' ? ' · manhã' : ' · tarde');
+}
+function hojeISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dataBR(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? m[3] + '/' + m[2] : ''; }
+
+// ---------- sessão (a mesma do super app) ----------
+var SESS = jget('corretor_sessao', null);
+var EU = SESS && SESS.eu ? { usuario: String(SESS.eu.usuario || '').toLowerCase(), nome: SESS.eu.nome || SESS.eu.usuario, coord: SESS.eu.perfil === 'coordenacao' } : null;
+
+function post(url, fn, args) {
+  return fetch(url, { method: 'POST', body: JSON.stringify({ fn: fn, args: args || [] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+    .catch(function () { var e = new Error('Sem internet agora.'); e.rede = true; throw e; })
+    .then(function (r) { if (!r.ok) { var e = new Error('O servidor não respondeu (erro ' + r.status + ').'); e.rede = true; throw e; } return r.text(); })
+    .then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (x) { var e = new Error('O servidor está ocupado. Tento de novo sozinho.'); e.rede = true; throw e; }
+      if (j && j.ok) return j.res;
+      var m = String((j && j.erro) || 'Erro desconhecido.').replace(/^Error: /, ''), er = new Error(m.replace(/^(SESSAO|TROCAR): ?/, ''));
+      if (/^SESSAO/.test(m)) er.sessao = true;
+      throw er;
+    });
+}
+
+// ---------- dados da escola (turmas, estudantes e provas do Corretor), guardados para usar sem internet ----------
+var ESC = jget('caderno_escola_v1', null);
+function carregarEscola() {
+  if (!SESS || !SESS.token) return Promise.resolve();
+  return post(CORRETOR_API, 'carregar', [SESS.token]).then(function (d) {
+    ESC = { estudantes: d.estudantes || [], provas: d.provas || [], resultados: (d.resultados || []).map(function (r) { return { provaId: r.provaId, estudanteId: r.estudanteId, nota: r.nota }; }), em: Date.now(), usuario: EU.usuario };
+    if (d.eu) { EU = { usuario: String(d.eu.usuario).toLowerCase(), nome: d.eu.nome || d.eu.usuario, coord: d.eu.perfil === 'coordenacao' }; }
+    if (!lsSet('caderno_escola_v1', JSON.stringify(ESC))) { ESC.resultados = []; lsSet('caderno_escola_v1', JSON.stringify(ESC)); }
+  });
+}
+function turmasDisponiveis() {
+  var t = {}; (ESC && ESC.estudantes || []).forEach(function (e) { t[e.turma] = 1; });
+  return Object.keys(t).sort(function (a, b) { return turmaNome(a).localeCompare(turmaNome(b), 'pt-BR', { numeric: true }); });
+}
+function estudantesDa(turma) {
+  return (ESC && ESC.estudantes || []).filter(function (e) { return e.turma === turma; })
+    .sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
+}
+
+// ---------- filtros ----------
+var F = jget('caderno_filtro', {});
+(function () {
+  var hoje = new Date(), m = hoje.getMonth();
+  if (!F.ano) F.ano = String(hoje.getFullYear());
+  if (!F.tri) F.tri = m < 4 ? '1' : m < 8 ? '2' : '3';
+  if (!F.comp) F.comp = '';
+  if (!F.turma) F.turma = '';
+  F.prof = '';
+})();
+function guardarFiltro() { var c = { ano: F.ano, tri: F.tri, comp: F.comp, turma: F.turma }; lsSet('caderno_filtro', JSON.stringify(c)); }
+
+// ---------- banco local (este aparelho) + fila de envio ----------
+var DB = null;
+function chaveDB() { return 'caderno_v1_' + (EU ? EU.usuario : 'x') + '_' + F.ano; }
+function abrirDB() {
+  DB = jget(chaveDB(), null) || { atividades: {}, notas: {}, fila: [], config: CFG_PADRAO, ultimaSync: 0 };
+  if (!DB.config) DB.config = CFG_PADRAO;
+}
+function salvarDB() {
+  if (!lsSet(chaveDB(), JSON.stringify(DB))) avisoTopo('A memória do aparelho está cheia. Conecte à internet para enviar as notas.', 'erro');
+}
+function aplicarOp(op) {
+  if (op.t === 'a') DB.atividades[op.a.id] = JSON.parse(JSON.stringify(op.a));
+  else if (op.t === 'n') {
+    var k = op.a + '|' + op.e, ex = DB.notas[k];
+    if (!ex || (ex.em || 0) <= op.em) DB.notas[k] = { v: op.v, em: op.em };
+  }
+}
+function enfileirar(op) {
+  if (op.t === 'n') DB.fila = DB.fila.filter(function (x) { return !(x.t === 'n' && x.a === op.a && x.e === op.e); });
+  if (op.t === 'a') DB.fila = DB.fila.filter(function (x) { return !(x.t === 'a' && x.a.id === op.a.id); });
+  DB.fila.push(op); aplicarOp(op); salvarDB(); agendarSync(1500); mostrarSync();
+}
+
+// ---------- sincronização automática ----------
+var sincronizando = false, timerSync = null, ultimoErro = '', sessaoVencida = false;
+function agendarSync(ms) { clearTimeout(timerSync); timerSync = setTimeout(sincronizar, ms == null ? 1500 : ms); }
+function sincronizar() {
+  if (!API || !EU || sincronizando || sessaoVencida) return mostrarSync();
+  if (navigator.onLine === false) { ultimoErro = ''; return mostrarSync(); }
+  sincronizando = true; mostrarSync();
+  var ano = F.ano, chave = chaveDB(), enviadas = DB.fila.slice();
+  post(API, 'sync', [SESS.token, enviadas, ano]).then(function (r) {
+    if (chave !== chaveDB()) return; // trocou de ano no meio
+    DB.fila = DB.fila.slice(enviadas.length);
+    DB.atividades = {}; DB.notas = {};
+    r.atividades.forEach(function (a) { DB.atividades[a.id] = a; });
+    r.notas.forEach(function (n) { DB.notas[n.a + '|' + n.e] = { v: n.v, em: n.em }; });
+    DB.fila.forEach(aplicarOp);
+    DB.config = r.config || CFG_PADRAO; DB.ultimaSync = Date.now();
+    if (r.eu) { EU.coord = r.eu.coord; }
+    salvarDB(); ultimoErro = '';
+    if (r.recusadas && r.recusadas.length) avisoTopo('O servidor recusou ' + r.recusadas.length + ' alteração(ões): ' + esc(r.recusadas[0].motivo), 'erro');
+    if (!editando) render(); else atualizarCabecalhoEditor();
+  }).catch(function (e) {
+    if (e.sessao) { sessaoVencida = true; ultimoErro = 'Sua sessão venceu. Volte ao início do app EMFAL e entre de novo: as notas continuam guardadas neste aparelho.'; }
+    else ultimoErro = e.rede ? '' : e.message;
+    agendarSync(60000);
+  }).then(function () { sincronizando = false; mostrarSync(); if (DB.fila.length && !ultimoErro && navigator.onLine !== false) agendarSync(5000); });
+}
+var avisoFixo = null;
+function avisoTopo(msg, tipo) { avisoFixo = { msg: msg, tipo: tipo }; mostrarSync(); setTimeout(function () { avisoFixo = null; mostrarSync(); }, 5000); }
+function mostrarSync() {
+  var el = $('#sync'); if (!EU) { el.hidden = true; return; }
+  el.hidden = false; var n = DB ? DB.fila.length : 0, h;
+  if (avisoFixo) { el.className = 'sync ' + (avisoFixo.tipo || ''); el.innerHTML = avisoFixo.msg; return; }
+  if (!API) { el.className = 'sync pend'; el.textContent = 'Servidor do caderno ainda não ligado: as notas ficam só neste aparelho.'; return; }
+  if (ultimoErro) { el.className = 'sync erro'; el.innerHTML = esc(ultimoErro) + (sessaoVencida ? '' : '<button onclick="sincronizar()">Tentar de novo</button>'); return; }
+  if (sincronizando) { el.className = 'sync pend'; el.textContent = n ? 'Enviando ' + n + ' alteração(ões)…' : 'Atualizando…'; return; }
+  if (n) {
+    el.className = 'sync pend';
+    el.innerHTML = (navigator.onLine === false ? 'Sem internet. ' : '') + n + ' alteração(ões) guardada(s) neste aparelho, esperando a rede.' + (navigator.onLine === false ? '' : '<button onclick="sincronizar()">Enviar agora</button>');
+    return;
+  }
+  el.className = 'sync';
+  h = DB && DB.ultimaSync ? new Date(DB.ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  el.textContent = 'Tudo salvo no servidor' + (h ? ' · ' + h : '');
+}
+window.addEventListener('online', function () { ultimoErro = ''; agendarSync(300); });
+window.addEventListener('offline', mostrarSync);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) agendarSync(300); });
+setInterval(function () { if (DB && DB.fila.length) sincronizar(); }, 60000);
+setInterval(function () { if (DB && !DB.fila.length && !document.hidden) sincronizar(); }, 5 * 60000);
+
+// ---------- cálculos ----------
+function cfg() { return DB.config || CFG_PADRAO; }
+function ativVisiveis() {
+  var dono = F.prof || EU.usuario;
+  return Object.keys(DB.atividades).map(function (k) { return DB.atividades[k]; }).filter(function (a) {
+    return !a.excluida && a.ano === F.ano && a.trimestre === F.tri && a.turma === F.turma && a.componente === F.comp && a.professor === dono;
+  }).sort(function (a, b) { return (a.data || '').localeCompare(b.data || '') || (a.atualizadoEm || 0) - (b.atualizadoEm || 0); });
+}
+function nota(aId, eId) { var n = DB.notas[aId + '|' + eId]; return n ? n.v : null; }
+function arredondar(v) {
+  var p = Number(cfg().arred) || 0.1, casas = p >= 1 ? 0 : String(p).split('.')[1].length;
+  return Number((Math.round((v + 1e-9) / p) * p).toFixed(casas));
+}
+function totais(ativs, ests) {
+  var dist = ativs.reduce(function (s, a) { return s + (Number(a.valor) || 0); }, 0);
+  return ests.map(function (e) {
+    var soma = 0, falta = 0;
+    ativs.forEach(function (a) { var v = nota(a.id, e.id); if (v === null || v === undefined) falta++; else soma += Number(v) || 0; });
+    return { e: e, soma: soma, final: arredondar(soma), falta: falta, dist: dist, abaixo: dist > 0 && soma < dist * cfg().media / 100 };
+  });
+}
+function podeEditar() { return !F.prof || F.prof === EU.usuario; }
+
+// ---------- telas ----------
+var aba = 'ativ', editando = null;
+
+function render() {
+  var app = $('#app');
+  if (!SESS || !SESS.token || !EU) {
+    app.innerHTML = '<div class="card vazio"><b>Entre pelo app EMFAL</b><br><br>O Caderno de Notas usa o mesmo login do super app.<br><br><a class="btn pri" href="../" target="_top">Abrir o app EMFAL</a></div>';
+    $('#sync').hidden = true; return;
+  }
+  if (!ESC || ESC.usuario !== EU.usuario) {
+    app.innerHTML = '<div class="card vazio">Na primeira vez o caderno precisa de internet para buscar suas turmas.<br><br><button class="btn pri" onclick="iniciar()">Tentar de novo</button></div>';
+    return;
+  }
+  if (editando) return renderEditor();
+  var turmas = turmasDisponiveis();
+  if (turmas.indexOf(F.turma) < 0) F.turma = turmas[0] || '';
+  var h = '<div class="card"><div class="filtros">' +
+    sel('f-turma', 'Turma', turmas.map(function (t) { return [t, turmaNome(t)]; }), F.turma) +
+    sel('f-comp', 'Componente', [['', 'Escolha']].concat(COMPS.map(function (c) { return [c, c]; })), F.comp) +
+    sel('f-tri', 'Trimestre', [['1', '1º trimestre'], ['2', '2º trimestre'], ['3', '3º trimestre']], F.tri) +
+    sel('f-ano', 'Ano', anos().map(function (a) { return [a, a]; }), F.ano) + '</div>' +
+    (EU.coord ? '<div style="margin-top:10px">' + sel('f-prof', 'Caderno de', [['', 'Meu caderno']].concat(professores()), F.prof) + '</div>' : '') +
+    '</div>';
+  h += '<div class="abas">' + [['ativ', 'Atividades'], ['tot', 'Totais']].concat(EU.coord ? [['regras', 'Regras']] : []).map(function (x) {
+    return '<button class="' + (aba === x[0] ? 'on' : '') + '" data-aba="' + x[0] + '">' + x[1] + '</button>';
+  }).join('') + '</div>';
+  if (aba === 'regras' && EU.coord) h += telaRegras();
+  else if (!F.comp) h += '<div class="card vazio">Escolha o componente para ver o caderno.</div>';
+  else if (!F.turma) h += '<div class="card vazio">Você ainda não tem turma no cadastro. Peça à coordenação para incluir suas turmas.</div>';
+  else h += aba === 'tot' ? telaTotais() : telaAtividades();
+  h += '<p class="assina">Desenvolvido por <a href="https://www.instagram.com/pedror_motta/" target="_blank" rel="noopener">Pedro Motta</a></p>';
+  app.innerHTML = h;
+  mostrarSync();
+}
+function sel(id, rot, ops, val) {
+  return '<label class="c">' + rot + '<select id="' + id + '">' + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+}
+function anos() { var y = new Date().getFullYear(), s = {}; [y - 1, y, y + 1, Number(F.ano)].forEach(function (a) { s[a] = 1; }); return Object.keys(s).sort(); }
+function professores() {
+  var p = {}; Object.keys(DB.atividades).forEach(function (k) { var a = DB.atividades[k]; if (a.professor !== EU.usuario) p[a.professor] = a.professorNome || a.professor; });
+  return Object.keys(p).sort(function (a, b) { return p[a].localeCompare(p[b], 'pt-BR'); }).map(function (k) { return [k, p[k]]; });
+}
+
+function telaAtividades() {
+  var ativs = ativVisiveis(), ests = estudantesDa(F.turma), total = Number(cfg().pontos[F.tri]) || 0;
+  var dist = ativs.reduce(function (s, a) { return s + (Number(a.valor) || 0); }, 0);
+  var h = '<div class="card"><div class="linha" style="justify-content:space-between"><div><b>' + num(dist) + '</b> de ' + num(total) + ' pontos distribuídos</div>' +
+    '<span class="sub">' + ests.length + ' estudantes</span></div>' +
+    '<div class="barra-pts' + (dist > total ? ' mais' : '') + '"><i style="width:' + Math.min(100, total ? dist * 100 / total : 0) + '%"></i></div>' +
+    (dist > total ? '<div class="aviso err" style="margin-top:10px">As atividades somam ' + num(dist) + ' pontos e o ' + F.tri + 'º trimestre vale ' + num(total) + '. Ajuste os valores antes de lançar no SGE.</div>' : '') + '</div>';
+  if (podeEditar()) h += '<div class="linha"><button class="btn pri" id="b-nova">+ Nova atividade</button><button class="btn" id="b-corretor">Trazer do Corretor</button></div>';
+  else h += '<div class="aviso">Você está vendo o caderno de outro professor. Só ele altera as notas.</div>';
+  if (!ativs.length) return h + '<div class="card vazio">Nenhuma atividade neste trimestre.' + (podeEditar() ? '<br>Toque em <b>+ Nova atividade</b> para começar.' : '') + '</div>';
+  h += '<div class="lista">' + ativs.map(function (a) {
+    var lanc = ests.filter(function (e) { var v = nota(a.id, e.id); return v !== null && v !== undefined; }).length;
+    var med = 0, c = 0; ests.forEach(function (e) { var v = nota(a.id, e.id); if (v !== null && v !== undefined) { med += Number(v); c++; } });
+    return '<button class="ativ" data-ativ="' + esc(a.id) + '"><div><b>' + esc(a.nome) + '</b><br><span class="sub">' + esc(a.tipo) + (a.data ? ' · ' + dataBR(a.data) : '') +
+      (a.origem ? ' · do Corretor' : '') + '</span><br><span class="chip ' + (lanc === ests.length ? 'ok' : lanc ? 'al' : 'az') + '">' + lanc + '/' + ests.length + ' lançadas</span>' +
+      (c ? ' <span class="sub">média ' + num(med / c, 1) + '</span>' : '') + '</div><div class="v"><b>' + num(a.valor) + '</b><br><span class="sub">pontos</span></div></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+function telaTotais() {
+  var ativs = ativVisiveis(), ests = estudantesDa(F.turma), t = totais(ativs, ests), c = cfg();
+  if (!ativs.length) return '<div class="card vazio">Sem atividades neste trimestre.</div>';
+  var abaixo = t.filter(function (x) { return x.abaixo; }).length, pend = t.filter(function (x) { return x.falta; }).length;
+  var dist = t.length ? t[0].dist : 0, total = Number(c.pontos[F.tri]) || 0;
+  var h = '<div class="card"><div class="linha" style="justify-content:space-between"><span><b>' + num(dist) + '</b> de ' + num(total) + ' pontos distribuídos</span>' +
+    '<span class="sub">arredondamento do total: ' + rotArred(c.arred) + '</span></div>' +
+    '<div class="linha" style="margin-top:8px"><span class="chip ' + (abaixo ? 'err' : 'ok') + '">' + abaixo + ' abaixo de ' + c.media + '%</span>' +
+    (pend ? '<span class="chip al">' + pend + ' com nota faltando</span>' : '') + '</div>' +
+    (pend ? '<p class="sub" style="margin:8px 0 0">Nota em branco conta como zero no total. Confira antes de enviar ao SGE.</p>' : '') + '</div>';
+  h += '<div class="linha"><button class="btn terra" id="b-sge">Enviar ao SGE</button></div>';
+  h += '<div class="tab"><table><tr><th>Estudante</th><th>Total SGE</th><th>Soma</th>' + ativs.map(function (a) { return '<th title="' + esc(a.nome) + '">' + esc(a.nome.length > 14 ? a.nome.slice(0, 13) + '…' : a.nome) + '<br>' + num(a.valor) + '</th>'; }).join('') + '</tr>';
+  t.forEach(function (x) {
+    h += '<tr><td>' + esc(x.e.nome) + '</td><td class="tot' + (x.abaixo ? ' baixo' : '') + '">' + num(x.final, 2) + '</td><td>' + num(x.soma) + '</td>' +
+      ativs.map(function (a) { var v = nota(a.id, x.e.id); return '<td>' + (v === null || v === undefined ? '<span class="sub">–</span>' : num(v)) + '</td>'; }).join('') + '</tr>';
+  });
+  return h + '</table></div>';
+}
+function rotArred(a) { return { '1': 'número inteiro', '0.5': 'meio ponto', '0.1': '1 casa decimal', '0.01': '2 casas decimais' }[String(a)] || a; }
+
+function telaRegras() {
+  var c = cfg();
+  return '<div class="card"><h2>Regras do caderno (vale para todos os professores)</h2><p class="sub">Só a coordenação muda. O caderno avisa quando as atividades passam do total do trimestre.</p>' +
+    '<div class="form">' +
+    '<label class="c">1º trimestre (pontos)<input class="t" id="r-1" inputmode="decimal" value="' + num(c.pontos['1']) + '"></label>' +
+    '<label class="c">2º trimestre (pontos)<input class="t" id="r-2" inputmode="decimal" value="' + num(c.pontos['2']) + '"></label>' +
+    '<label class="c">3º trimestre (pontos)<input class="t" id="r-3" inputmode="decimal" value="' + num(c.pontos['3']) + '"></label>' +
+    '<label class="c">Média (% dos pontos)<input class="t" id="r-media" inputmode="decimal" value="' + num(c.media) + '"></label>' +
+    '<label class="c largo">Arredondamento do total que vai ao SGE<select id="r-arred">' + ['1', '0.5', '0.1', '0.01'].map(function (a) { return '<option value="' + a + '"' + (String(c.arred) === a ? ' selected' : '') + '>' + rotArred(a) + '</option>'; }).join('') + '</select></label>' +
+    '</div><div class="linha" style="margin-top:12px"><button class="btn pri" id="b-regras">Salvar regras</button></div>' +
+    '<p class="sub">O arredondamento entra só no total final. As notas de cada atividade ficam como o professor digitou.</p></div>';
+}
+
+// ---------- editor de atividade ----------
+function abrirEditor(id) {
+  var a = id ? DB.atividades[id] : null;
+  editando = a ? JSON.parse(JSON.stringify(a)) : { id: novoId(), novo: true, professor: EU.usuario, professorNome: EU.nome, ano: F.ano, trimestre: F.tri, turma: F.turma, componente: F.comp, nome: '', tipo: TIPOS[0], data: hojeISO(), valor: '', origem: '', excluida: false };
+  render(); window.scrollTo(0, 0);
+}
+function renderEditor() {
+  var a = editando, pode = podeEditar() && a.professor === EU.usuario, ests = estudantesDa(a.turma);
+  var h = '<div class="linha"><button class="btn" id="b-voltar" style="flex:0 0 auto">‹ Voltar</button><span class="sub" style="flex:1">' + esc(turmaNome(a.turma)) + ' · ' + esc(a.componente) + ' · ' + a.trimestre + 'º tri</span></div>';
+  h += '<div class="card"><div class="form">' +
+    '<label class="c largo">Nome da atividade<input class="t" id="e-nome" maxlength="120" value="' + esc(a.nome) + '" placeholder="Ex.: Prova mensal de frações"' + (pode ? '' : ' disabled') + '></label>' +
+    '<label class="c">Tipo<select id="e-tipo"' + (pode ? '' : ' disabled') + '>' + TIPOS.concat(TIPOS.indexOf(a.tipo) < 0 && a.tipo ? [a.tipo] : []).map(function (t) { return '<option' + (t === a.tipo ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="c">Data<input class="t" type="date" id="e-data" value="' + esc(a.data) + '"' + (pode ? '' : ' disabled') + '></label>' +
+    '<label class="c">Vale (pontos)<input class="t" id="e-valor" inputmode="decimal" value="' + esc(num(a.valor)) + '" placeholder="Ex.: 5"' + (pode ? '' : ' disabled') + '></label>' +
+    '<div class="c" style="justify-content:flex-end">' + (pode && !a.novo ? '<button class="btn perigo" id="b-excluir">Excluir</button>' : '') + '</div>' +
+    '</div>' + (a.novo && pode ? '<div class="linha" style="margin-top:12px"><button class="btn pri" id="b-criar">Criar e lançar notas</button></div>' : '') + '<p class="erro sub" id="e-erro" style="color:var(--erro);margin:8px 0 0"></p></div>';
+  if (!a.novo) {
+    h += '<div class="card"><div class="linha" style="justify-content:space-between;margin-bottom:6px"><b>Notas</b><span class="sub" id="e-cont"></span></div>' +
+      (pode ? '<p class="sub" style="margin:0 0 6px">Digite e aperte Enter para ir ao próximo. Em branco = sem nota. Cada nota é guardada na hora.</p>' : '') +
+      '<div class="notas">' + ests.map(function (e, i) {
+        var v = nota(a.id, e.id);
+        return '<div class="nl"><span class="n">' + esc(e.nome) + '</span><input inputmode="decimal" enterkeyhint="next" autocomplete="off" data-est="' + esc(e.id) + '" data-i="' + i + '" value="' + esc(v === null || v === undefined ? '' : num(v)) + '"' + (pode ? '' : ' disabled') + (v !== null && v !== undefined ? ' class="feito"' : '') + '></div>';
+      }).join('') + '</div></div>';
+  }
+  $('#app').innerHTML = h;
+  atualizarCabecalhoEditor();
+  mostrarSync();
+  if (a.novo && pode) setTimeout(function () { $('#e-nome').focus(); }, 50);
+}
+function atualizarCabecalhoEditor() {
+  if (!editando || editando.novo) return;
+  var ests = estudantesDa(editando.turma), n = ests.filter(function (e) { var v = nota(editando.id, e.id); return v !== null && v !== undefined; }).length;
+  var c = $('#e-cont'); if (c) c.textContent = n + '/' + ests.length + ' lançadas · vale ' + num(editando.valor);
+}
+function lerCabecalho() {
+  var a = editando, valor = lerNum($('#e-valor').value), nome = $('#e-nome').value.trim();
+  if (!nome) return 'Dê um nome à atividade.';
+  if (valor === null || isNaN(valor) || valor <= 0) return 'Informe quanto a atividade vale (ex.: 5 ou 2,5).';
+  if (valor > 100) return 'Valor alto demais.';
+  if (!a.novo) {
+    var maior = 0; estudantesDa(a.turma).forEach(function (e) { var v = nota(a.id, e.id); if (v > maior) maior = v; });
+    if (maior > valor) return 'Já há nota ' + num(maior) + ' nesta atividade. O valor não pode ficar menor que isso.';
+  }
+  a.nome = nome; a.valor = valor; a.tipo = $('#e-tipo').value; a.data = $('#e-data').value || '';
+  return '';
+}
+function gravarCabecalho() {
+  var err = lerCabecalho(); $('#e-erro').textContent = err; if (err) return false;
+  var a = editando, salvo = DB.atividades[a.id];
+  if (salvo && salvo.nome === a.nome && Number(salvo.valor) === a.valor && salvo.tipo === a.tipo && salvo.data === a.data) return true;
+  var o = { id: a.id, professor: EU.usuario, professorNome: EU.nome, ano: a.ano, trimestre: a.trimestre, turma: a.turma, componente: a.componente, nome: a.nome, tipo: a.tipo, data: a.data, valor: a.valor, origem: a.origem || '', excluida: false, atualizadoEm: Date.now() };
+  enfileirar({ t: 'a', a: o });
+  return true;
+}
+function gravarNota(inp) {
+  var a = editando, v = lerNum(inp.value), est = inp.dataset.est;
+  inp.classList.remove('ruim');
+  if (v !== null && (isNaN(v) || v < 0 || v > Number(a.valor))) {
+    inp.classList.add('ruim');
+    $('#e-erro').textContent = isNaN(v) ? 'Use só números (ex.: 3,5).' : 'A nota vai de 0 a ' + num(a.valor) + '.';
+    return false;
+  }
+  $('#e-erro').textContent = '';
+  var atual = nota(a.id, est);
+  if ((atual === null || atual === undefined) && v === null) return true;
+  if (atual !== null && atual !== undefined && v !== null && Number(atual) === v) return true;
+  enfileirar({ t: 'n', a: a.id, e: est, v: v, em: Date.now() });
+  inp.classList.toggle('feito', v !== null);
+  if (v !== null) inp.value = num(v);
+  atualizarCabecalhoEditor();
+  return true;
+}
+
+// ---------- importar do Corretor ----------
+function provasDaTurma() {
+  if (!ESC) return [];
+  return (ESC.provas || []).filter(function (p) {
+    var ts = Array.isArray(p.turmas) ? p.turmas : String(p.turmas || '').split(',');
+    return ts.map(function (x) { return x.trim(); }).indexOf(F.turma) >= 0;
+  }).reverse();
+}
+function trazerDoCorretor() {
+  var ps = provasDaTurma();
+  var ja = {}; Object.keys(DB.atividades).forEach(function (k) { var a = DB.atividades[k]; if (!a.excluida && a.turma === F.turma && a.origem) ja[a.origem] = a; });
+  modal('<h3>Trazer notas do Corretor</h3>' + (ps.length ? '<p class="sub" style="margin:0">Escolha a prova. As notas corrigidas viram uma atividade do caderno, sem digitar de novo. Se a prova já foi trazida, as notas são atualizadas.</p><div class="lista">' + ps.map(function (p) {
+    var n = (ESC.resultados || []).filter(function (r) { return r.provaId === p.id; }).length;
+    return '<button class="ativ" data-prova="' + esc(p.id) + '"><div><b>' + esc(p.nome) + '</b><br><span class="sub">' + esc(p.tipo || '') + ' · ' + n + ' corrigida(s)' + (ja['corretor:' + p.id] ? ' · já no caderno' : '') + '</span></div><div class="v"><b>' + num(p.valor) + '</b><br><span class="sub">pontos</span></div></button>';
+  }).join('') + '</div>' : '<div class="vazio">Nenhuma prova do Corretor para esta turma.</div>') +
+  '<div class="linha"><button class="btn" data-fechar>Fechar</button><button class="btn" id="b-recarregar">Buscar provas novas</button></div>');
+}
+function importarProva(pid) {
+  var p = (ESC.provas || []).filter(function (x) { return x.id === pid; })[0]; if (!p) return;
+  var origem = 'corretor:' + p.id, ests = estudantesDa(F.turma), ids = {}; ests.forEach(function (e) { ids[e.id] = 1; });
+  var a = Object.keys(DB.atividades).map(function (k) { return DB.atividades[k]; }).filter(function (x) { return !x.excluida && x.origem === origem && x.turma === F.turma && x.componente === F.comp && x.trimestre === F.tri && x.professor === EU.usuario; })[0];
+  var agora = Date.now();
+  if (!a) a = { id: novoId(), professor: EU.usuario, professorNome: EU.nome, ano: F.ano, trimestre: F.tri, turma: F.turma, componente: F.comp, nome: p.nome, tipo: 'Prova', data: hojeISO(), valor: Number(p.valor) || 0, origem: origem, excluida: false };
+  a = JSON.parse(JSON.stringify(a)); a.valor = Number(p.valor) || a.valor; a.atualizadoEm = agora;
+  enfileirar({ t: 'a', a: a });
+  var n = 0;
+  (ESC.resultados || []).forEach(function (r) {
+    if (r.provaId !== p.id || !ids[r.estudanteId]) return;
+    var v = Math.min(Number(r.nota) || 0, a.valor);
+    if (nota(a.id, r.estudanteId) !== v) { enfileirar({ t: 'n', a: a.id, e: String(r.estudanteId), v: v, em: agora }); }
+    n++;
+  });
+  fecharModal(); render();
+  avisoTopo(n + ' nota(s) trazida(s) do Corretor para "' + esc(p.nome) + '".', '');
+}
+
+// ---------- enviar ao SGE ----------
+function pacoteSGE() {
+  var ativs = ativVisiveis(), t = totais(ativs, estudantesDa(F.turma));
+  return { v: 1, turma: F.turma, turmaNome: turmaNome(F.turma), componente: F.comp, trimestre: F.tri, ano: F.ano, professor: EU.nome,
+    alunos: t.map(function (x) { return [x.e.nome, String(x.final).replace('.', ',')]; }) };
+}
+function enviarSGE() {
+  var p = pacoteSGE(), pend = totais(ativVisiveis(), estudantesDa(F.turma)).filter(function (x) { return x.falta; }).length;
+  var texto = 'EMFAL-SGE1|' + JSON.stringify(p);
+  var h = '<h3>Enviar ao SGE</h3>' + (pend ? '<div class="aviso">' + pend + ' estudante(s) com nota em branco, que conta como zero.</div>' : '') +
+    '<p class="sub" style="margin:0">' + esc(p.turmaNome) + ' · ' + esc(p.componente) + ' · ' + p.trimestre + 'º trimestre · ' + p.alunos.length + ' estudantes</p>' +
+    '<div id="sge-cod"></div>' +
+    '<ol class="passos"><li>No computador, abra o SGE na tela de notas desta turma e deste componente.</li>' +
+    '<li>Clique no favorito <b>Preencher SGE</b> na barra de favoritos.</li>' +
+    '<li>Digite o código acima (ou cole o texto copiado, se estiver no mesmo computador) e clique em <b>Preencher</b>.</li>' +
+    '<li>Confira os campos pintados de verde e salve no SGE. O botão só preenche: quem salva é você.</li></ol>' +
+    '<div class="linha"><button class="btn" id="b-copiar">Copiar texto</button><a class="btn" href="sge.html" target="_blank" rel="noopener">Instalar o favorito</a></div>' +
+    '<div class="linha"><button class="btn" data-fechar>Fechar</button></div>';
+  modal(h);
+  $('#b-copiar').onclick = function () { copiar(texto).then(function (ok) { $('#b-copiar').textContent = ok ? 'Copiado' : 'Não consegui copiar'; }); };
+  var box = $('#sge-cod');
+  if (!API || navigator.onLine === false) { box.innerHTML = '<div class="aviso">Sem servidor agora, então não há código. No mesmo computador do SGE, use <b>Copiar texto</b>.</div>'; return; }
+  box.innerHTML = '<div class="codigo">······</div><p class="sub" style="text-align:center;margin:4px 0 0">Gerando código…</p>';
+  post(API, 'publicarSGE', [SESS.token, p]).then(function (r) {
+    box.innerHTML = '<div class="codigo">' + esc(r.codigo) + '</div><p class="sub" style="text-align:center;margin:4px 0 0">Código válido por 6 horas</p>';
+  }).catch(function (e) { box.innerHTML = '<div class="aviso err">' + esc(e.message) + ' Use <b>Copiar texto</b> no computador do SGE.</div>'; });
+}
+function copiar(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return copiarVelho(t); });
+  return Promise.resolve(copiarVelho(t));
+}
+function copiarVelho(t) { var x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} x.remove(); return ok; }
+
+// ---------- modal ----------
+function modal(h) { fecharModal(); var m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.innerHTML = '<div class="caixa">' + h + '</div>'; document.body.appendChild(m); }
+function fecharModal() { var m = $('#modal'); if (m) m.remove(); }
+function confirmar(msg, sim) {
+  return new Promise(function (ok) {
+    modal('<h3>' + msg + '</h3><div class="linha"><button class="btn" id="c-nao">Cancelar</button><button class="btn pri" id="c-sim">' + (sim || 'Confirmar') + '</button></div>');
+    $('#c-nao').onclick = function () { fecharModal(); ok(false); }; $('#c-sim').onclick = function () { fecharModal(); ok(true); };
+  });
+}
+
+// ---------- eventos ----------
+document.addEventListener('change', function (ev) {
+  var id = ev.target.id;
+  if (id === 'f-turma') { F.turma = ev.target.value; guardarFiltro(); render(); }
+  else if (id === 'f-comp') { F.comp = ev.target.value; guardarFiltro(); render(); }
+  else if (id === 'f-tri') { F.tri = ev.target.value; guardarFiltro(); render(); }
+  else if (id === 'f-prof') { F.prof = ev.target.value; render(); }
+  else if (id === 'f-ano') { F.ano = ev.target.value; guardarFiltro(); abrirDB(); render(); sincronizar(); }
+  else if (editando && !editando.novo && /^e-(nome|valor|tipo|data)$/.test(id)) gravarCabecalho();
+});
+document.addEventListener('focusout', function (ev) { var t = ev.target; if (editando && t.dataset && t.dataset.est) gravarNota(t); });
+document.addEventListener('keydown', function (ev) {
+  var t = ev.target;
+  if (ev.key === 'Enter' && editando && t.dataset && t.dataset.est) {
+    ev.preventDefault();
+    if (!gravarNota(t)) return;
+    var prox = document.querySelector('input[data-i="' + (Number(t.dataset.i) + 1) + '"]');
+    if (prox) { prox.focus(); prox.select(); } else t.blur();
+  }
+});
+document.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button,[data-fechar]'); if (!t) { if (ev.target.id === 'modal') fecharModal(); return; }
+  if (t.hasAttribute('data-fechar')) return fecharModal();
+  if (t.dataset.aba) { aba = t.dataset.aba; return render(); }
+  if (t.dataset.ativ) return abrirEditor(t.dataset.ativ);
+  if (t.dataset.prova) return importarProva(t.dataset.prova);
+  switch (t.id) {
+    case 'b-nova': return abrirEditor(null);
+    case 'b-corretor': return trazerDoCorretor();
+    case 'b-recarregar': carga(true, 'Buscando provas…'); return carregarEscola().then(function () { carga(false); trazerDoCorretor(); }, function (e) { carga(false); alertaModal(e.message); });
+    case 'b-sge': return enviarSGE();
+    case 'b-voltar':
+      if (editando && !editando.novo && !gravarCabecalho()) return;
+      var foco = document.activeElement; if (foco && foco.dataset && foco.dataset.est && !gravarNota(foco)) return;
+      editando = null; return render();
+    case 'b-criar':
+      if (!gravarCabecalho()) return;
+      editando.novo = false; return renderEditor();
+    case 'b-excluir':
+      return confirmar('Excluir "' + esc(editando.nome) + '" e as notas dela?', 'Excluir').then(function (ok) {
+        if (!ok) return;
+        var o = JSON.parse(JSON.stringify(DB.atividades[editando.id])); o.excluida = true; o.atualizadoEm = Date.now();
+        enfileirar({ t: 'a', a: o }); editando = null; render();
+      });
+    case 'b-regras': return salvarRegras();
+  }
+});
+function alertaModal(m) { modal('<h3>Atenção</h3><p>' + esc(m) + '</p><div class="linha"><button class="btn pri" data-fechar>Ok</button></div>'); }
+function salvarRegras() {
+  var c = { pontos: { '1': lerNum($('#r-1').value), '2': lerNum($('#r-2').value), '3': lerNum($('#r-3').value) }, media: lerNum($('#r-media').value), arred: $('#r-arred').value };
+  if (!API) return alertaModal('O servidor do caderno ainda não está ligado.');
+  carga(true, 'Salvando regras…');
+  post(API, 'salvarConfig', [SESS.token, c]).then(function (r) { carga(false); DB.config = r; salvarDB(); render(); avisoTopo('Regras salvas para todos os professores.', ''); })
+    .catch(function (e) { carga(false); alertaModal(e.message); });
+}
+
+// ---------- início ----------
+function iniciar() {
+  if (!SESS || !SESS.token || !EU) return render();
+  abrirDB(); render();
+  if (!ESC || ESC.usuario !== EU.usuario || Date.now() - (ESC.em || 0) > 3600000) {
+    if (!ESC || ESC.usuario !== EU.usuario) carga(true, 'Buscando suas turmas…');
+    carregarEscola().then(function () { carga(false); if (!editando) render(); sincronizar(); }, function (e) {
+      carga(false); if (e.sessao) { sessaoVencida = true; ultimoErro = 'Sua sessão venceu. Volte ao início do app EMFAL e entre de novo.'; } render();
+    });
+  } else sincronizar();
+}
+iniciar();
+</script>
+</body>
+</html>

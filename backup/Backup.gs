@@ -10,7 +10,7 @@
 var PASTA_BACKUP = 'Backup Apps EMFAL';
 var GUARDAR = 8;
 // Planilhas cujo nome contém alguma destas palavras entram no backup
-var PALAVRAS = ['Corretor', 'Relatórios', 'Relatorios', 'Ocorr', 'Prova', 'Currículo', 'Curriculo', 'Usuários', 'Usuarios', 'Substitui', 'Super App'];
+var PALAVRAS = ['Corretor', 'Relatórios', 'Relatorios', 'Ocorr', 'Prova', 'Currículo', 'Curriculo', 'Usuários', 'Usuarios', 'Substitui', 'Super App', 'Caderno'];
 
 function fazerBackup() {
   var raiz = pastaRaiz_();

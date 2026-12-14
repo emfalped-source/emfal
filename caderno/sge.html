@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar o favorito Preencher SGE · EMFAL</title>
+<link rel="stylesheet" href="../tema.css">
+<style>
+body{margin:0;font-family:var(--emfal-fonte,Arial,sans-serif);background:var(--emfal-fundo,#F5F1E8);color:var(--emfal-tinta,#16202E);font-size:16px;line-height:1.5}
+main{max-width:680px;margin:0 auto;padding:24px 18px 48px}
+h1{color:var(--emfal-primaria,#1F5C6B);font-size:24px;margin:0 0 6px}
+h2{color:var(--emfal-primaria-esc,#164550);font-size:18px;margin:26px 0 8px}
+.card{background:#fff;border:1px solid #E4DDCF;border-radius:14px;padding:16px;margin-top:14px}
+.fav{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--emfal-destaque,#C8613D);color:#fff;font-weight:700;text-decoration:none;cursor:grab;font-size:17px}
+ol{padding-left:22px;margin:6px 0}li{margin:6px 0}
+kbd{background:#EFE9DC;border:1px solid #D5DBE3;border-radius:5px;padding:1px 6px;font-size:14px}
+textarea{width:100%;box-sizing:border-box;height:90px;font:12px monospace;border:1px solid #C3CBD6;border-radius:8px;padding:8px}
+button{min-height:42px;border-radius:10px;border:1.5px solid var(--emfal-primaria,#1F5C6B);background:#fff;color:var(--emfal-primaria,#1F5C6B);font-weight:700;padding:0 14px;cursor:pointer;font-size:15px}
+.sub{color:var(--emfal-suave,#4A5565);font-size:14px}
+.aviso{background:#FDF1E2;border:1px solid #EBC59C;border-radius:12px;padding:10px 12px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Favorito "Preencher SGE"</h1>
+<p class="sub">Instale uma vez em cada computador onde você lança notas no SGE. O favorito só preenche os totais do Caderno de Notas na tela do SGE. Quem confere e salva é você.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Jeito 1: arrastar (mais rápido)</h2>
+<ol>
+<li>No Chrome, aperte <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> para mostrar a barra de favoritos (ela aparece logo abaixo do endereço).</li>
+<li>Clique e segure o botão laranja abaixo, arraste até a barra de favoritos e solte.</li>
+</ol>
+<p><a class="fav" id="fav" href="#" onclick="alert('Arraste este botão para a barra de favoritos. Clicar aqui não faz nada.');return false">Preencher SGE</a></p>
+<p class="sub" id="estado">Preparando…</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Jeito 2: se arrastar não funcionar</h2>
+<ol>
+<li>Clique em <b>Copiar código</b> abaixo.</li>
+<li>Aperte <kbd>Ctrl</kbd> + <kbd>D</kbd> (abre a janela "Favorito adicionado").</li>
+<li>Clique em <b>Mais…</b> (ou <b>Editar</b>).</li>
+<li>No campo <b>Nome</b>, apague o que estiver e escreva <b>Preencher SGE</b>.</li>
+<li>No campo <b>URL</b>, apague tudo e aperte <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+<li>Em "Pasta", escolha <b>Barra de favoritos</b> e clique em <b>Salvar</b>.</li>
+</ol>
+<p><button id="copiar">Copiar código</button> <span class="sub" id="copiado"></span></p>
+<textarea id="cod" readonly></textarea>
+</div>
+
+<h2>Como usar</h2>
+<ol>
+<li>No Caderno de Notas (celular ou computador), aba <b>Totais</b>, toque em <b>Enviar ao SGE</b>. Aparece um código de 6 letras.</li>
+<li>No computador, entre no SGE e abra a tela de notas da mesma turma e do mesmo componente.</li>
+<li>Clique em <b>Preencher SGE</b> na barra de favoritos. Abre uma caixinha no canto da tela.</li>
+<li>Digite o código e clique em <b>Preencher</b>.</li>
+<li>Se a tela do SGE tiver mais de um campo por estudante, a caixinha pede que você clique no campo do total do primeiro estudante. Clique nele.</li>
+<li>Os campos preenchidos ficam verdes. Quem não foi encontrado aparece numa lista vermelha com a nota, para você lançar à mão.</li>
+<li>Confira e clique em salvar no próprio SGE.</li>
+</ol>
+<div class="aviso">O favorito procura cada estudante pelo nome. Se o nome estiver escrito diferente no SGE e no cadastro do app (abreviação, nome social), ele não preenche aquela linha e avisa. Nunca preenche pela ordem da lista.</div>
+</main>
+<script src="config.js?v=1"></script>
+<script>
+fetch('sge.js', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+  var api = String(window.CADERNO_API || '').trim();
+  var codigo = t.replace(/^\/\*[\s\S]*?\*\/\s*/, '').replace('__API__', api);
+  var href = 'javascript:' + encodeURIComponent(codigo);
+  document.getElementById('fav').setAttribute('href', href);
+  document.getElementById('fav').removeAttribute('onclick');
+  document.getElementById('fav').addEventListener('click', function (e) { e.preventDefault(); alert('Arraste este botão para a barra de favoritos. Clicar aqui não faz nada.'); });
+  document.getElementById('cod').value = href;
+  document.getElementById('estado').textContent = api ? 'Pronto para instalar.' : 'Atenção: o servidor do caderno ainda não está ligado. Este favorito vai aceitar só o texto copiado, não o código. Instale de novo depois que o servidor estiver pronto.';
+}).catch(function () { document.getElementById('estado').textContent = 'Sem internet. Abra esta página de novo com internet.'; });
+document.getElementById('copiar').onclick = function () {
+  var c = document.getElementById('cod'); c.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(c.value) : Promise.reject()).catch(function () { document.execCommand('copy'); })
+    .then(function () { document.getElementById('copiado').textContent = 'Copiado.'; });
+};
+</script>
+</body>
+</html>
