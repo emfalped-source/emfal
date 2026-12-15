@@ -10,7 +10,7 @@ Um ícone e um login para os apps da Escola Municipal Francisca Alves (EMFAL).
 - "Sou estudante: fazer prova" abre a tela do aluno da Prova Online, sem login de professor.
 - Instalável no celular (PWA): no Chrome, menu ⋮ › Instalar app / Adicionar à tela inicial.
 
-## Caderno de Notas (em piloto)
+## Caderno de Notas
 
 Pasta `caderno/`. O professor cadastra as atividades do trimestre (nome, tipo, data, valor) e lança a nota de cada estudante. O caderno soma, arredonda só o total final e mostra quem está abaixo da média.
 
@@ -19,7 +19,7 @@ Pasta `caderno/`. O professor cadastra as atividades do trimestre (nome, tipo, d
 - "Enviar ao SGE": gera um código de 6 letras (vale 6 horas). No computador, o favorito "Preencher SGE" (`caderno/sge.html` ensina a instalar) busca os totais pelo código e preenche a tela do SGE, casando cada estudante pelo nome. Ele não salva: o professor confere e salva no SGE.
 - Coordenação: vê o caderno de qualquer professor (só leitura) e define as regras na aba Regras (pontos de cada trimestre, média e arredondamento do total).
 - Servidor próprio: `caderno/servidor/Caderno.gs`, num projeto Apps Script separado. Ele confere o login no servidor do Corretor e grava na planilha "Caderno de Notas EMFAL". O endereço do servidor fica em `caderno/config.js`.
-- Enquanto estiver em piloto, o módulo aparece só para a coordenação e para os usuários da lista `PILOTO` no `index.html`.
+- Aberto a todos os professores desde 15/12/2026. Cada professor só vê e só altera o próprio caderno (o servidor só devolve e só grava as atividades do próprio usuário); a coordenação vê o caderno de todos.
 
 Endereço: https://emfalped-source.github.io/emfal/
 
