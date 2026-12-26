@@ -21,6 +21,15 @@ Pasta `caderno/`. O professor cadastra as atividades do trimestre (nome, tipo, d
 - Servidor próprio: `caderno/servidor/Caderno.gs`, num projeto Apps Script separado. Ele confere o login no servidor do Corretor e grava na planilha "Caderno de Notas EMFAL". O endereço do servidor fica em `caderno/config.js`.
 - Aberto a todos os professores desde 15/12/2026. Cada professor só vê e só altera o próprio caderno (o servidor só devolve e só grava as atividades do próprio usuário); a coordenação vê o caderno de todos.
 
+## Operação SAEB
+
+Pasta `saeb/`. Treino para o Saeb 2027, para os estudantes do 5º e do 9º ano. Abre direto, sem login: https://emfalped-source.github.io/emfal/saeb/
+
+- Treino por tema, nível elevado, simulado com tempo e caderno de erros.
+- `questoes.js`: Língua Portuguesa, dos simulados extras. `questoes-elevado.js`: Língua Portuguesa, nível elevado. `geradores.js`: modelos de Matemática, que mudam os números a cada questão.
+- Os dados ficam só no aparelho do estudante. O professor junta os resultados pelos códigos que os estudantes enviam (aba Professor).
+- Funciona sem internet depois da primeira abertura.
+
 Endereço: https://emfalped-source.github.io/emfal/
 
 ## Autoria e direitos

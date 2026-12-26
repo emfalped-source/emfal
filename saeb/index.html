@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  Operação SAEB, EMFAL
+  © 2026 Pedro Ricardo Motta Mattos Fernandez (@pedror_motta). Todos os direitos reservados.
+  Uso autorizado na Escola Municipal Francisca Alves (EMFAL). Proibido copiar, modificar ou
+  redistribuir este código fora da EMFAL sem autorização do autor. Ver LICENSE.
+-->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operação SAEB</title>
+<meta name="claude:search" content="Aplicativo de treino para o Saeb 2027, para estudantes do 5º e do 9º ano da EMFAL. O estudante treina Língua Portuguesa e Matemática, encara o nível elevado, faz simulado com tempo, refaz os erros e acompanha o próprio mapa. O professor vê a turma por habilidade. Visual azul-petróleo, terracota e areia, com a serra e bandeiras de cada mês.">
+<meta name="theme-color" content="#1F5C6B">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F1E8,#0f2329);--card:light-dark(#fff,#17323a);--ink:light-dark(#16202E,#f1ece1);--mut:light-dark(#4A5565,#b3c4c6);--p:#1F5C6B;--pi:#fff;--soft:light-dark(#E3EFF1,#1d3f49);--line:light-dark(#c9cfc9,#3a5a63);--y:#E08A66;--t:#B5532F;--r:light-dark(#B42318,#ff9a86);--g:light-dark(#1B7F4B,#6fd3a0);--al:light-dark(#B45309,#f0b35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.15;margin:0 0 10px;font-weight:700}h1{font-size:clamp(30px,6vw,46px)}h2{font-size:24px}h3{font-size:18px}p{margin:0 0 12px;max-width:66ch}
+.band{padding:26px max(5vw,16px)}.in{max-width:1080px;margin:auto}.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:46px;padding:10px 20px;border:0;border-radius:10px;background:var(--p);color:var(--pi);font-weight:500;cursor:pointer}
+button.y{background:var(--t);color:#fff;font-weight:700}button.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}button.t{background:none;color:inherit;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card)}label{display:block;font-weight:500;margin-bottom:12px}label input,label select{margin-top:4px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut);font-size:14px}
+.duo{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--p);color:#fff;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav[hidden]{display:none}nav button{flex:1;max-width:150px;border-radius:0;padding:8px 2px;min-height:58px;font-size:14px;color:#fff;border-top:5px solid var(--p);background:none}nav button[aria-current=page]{border-color:var(--y);font-weight:700}
+.hero{border-bottom:6px solid #C8613D;background:#1F5C6B;color:#fff;position:relative}.hero .band{padding-bottom:0}.hero svg{display:block;width:100%;height:auto}
+.pat{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 6px}.pat b{font-size:24px;color:var(--y);margin-right:6px}.hero .pat b{color:#F6C9B5}
+.seg{display:flex;gap:10px;margin:4px 0 14px;border:0;padding:0}.seg label{flex:1;margin:0}.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.seg span{display:block;text-align:center;padding:12px;border:2px solid var(--line);border-radius:10px;cursor:pointer}.seg input:checked+span{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}.seg input:focus-visible+span{outline:3px solid var(--y)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:14px}.bar i{grid-column:1/-1;height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--p));border-radius:7px}
+.fr{width:100%;text-align:left;background:none;color:var(--ink);padding:8px 0;font-weight:400;display:block}.fr .bar{margin:0}
+.txt{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:12px;white-space:pre-line;font-size:var(--fz,17px);max-width:68ch}.txt b{display:block;font-size:1.1em;margin-bottom:8px}
+.en{font-size:var(--fz,17px);font-weight:500;max-width:62ch}.conta{display:block;font-size:1.35em;margin:10px 0}
+.op{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);font-weight:400;font-size:var(--fz,17px);box-shadow:inset 0 0 0 2px var(--line);margin-bottom:10px;padding:12px 14px;align-items:baseline}.op b{flex:none}.op[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--p);background:var(--soft)}.op.ok{box-shadow:inset 0 0 0 3px var(--g)}.op.no{box-shadow:inset 0 0 0 3px var(--r)}.op:disabled{opacity:1}.op em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;flex:none}.ok em{color:var(--g)}.no em{color:var(--r)}
+.fb{border-radius:12px;padding:18px;background:var(--soft);margin:6px 0 16px}.fb p:last-child{margin:0}
+.fig{display:block;width:100%;height:auto;margin:6px 0 14px;color:var(--ink)}.fig text{fill:currentColor;font-size:13px}.fig .b{font-weight:700;font-size:14px}.fig .l,.fig .k{stroke:currentColor;stroke-width:2;fill:none}.fig .g{stroke:var(--line)}.fig .h{stroke:currentColor;stroke-width:1.5;stroke-dasharray:5 4}.fig .c{fill:var(--y);stroke:#16202E}.fig .f{fill:var(--y);stroke:#16202E}.fig .v{fill:var(--card);stroke:currentColor}.fig .n{fill:var(--line);stroke:currentColor}.fig .m{stroke-width:1.5}.fig .r{stroke:var(--r);stroke-width:3}.fig .pl{stroke:currentColor;stroke-width:3;stroke-linecap:round}.fig .pt{stroke:currentColor;stroke-width:7;stroke-linecap:round}.fig .pf{stroke:var(--r);stroke-width:4;stroke-linecap:round}
+table{border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--soft)}
+.prog{height:8px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--y);width:var(--w)}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:10px 0}.nums button{padding:0;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.nums .f{background:var(--soft)}.nums .at{box-shadow:inset 0 0 0 3px var(--y)}
+.big{font-size:clamp(54px,14vw,92px);font-weight:700;line-height:1;color:var(--p)}:root[data-theme=dark] .big{color:var(--y)}.selo{background:var(--t);color:#fff;border-radius:6px;padding:3px 10px;font-weight:600;font-size:14px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--y)}}
+.li{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 0}.li>span{flex:1 1 200px}.st{font-weight:700}
+footer{background:var(--soft);font-size:14px}footer p{max-width:80ch}footer a{color:inherit}
+</style>
+<main id="app"></main>
+<footer class="band"><div class="in"><p>Escola Municipal Francisca Alves (EMFAL). Material de estudo para o Saeb 2027. Desenvolvido por <a href="https://www.instagram.com/pedror_motta" target="_blank" rel="noopener">Pedro Motta</a>.</p><p>Os textos das questões foram criados para estudo, exceto os que trazem o nome do autor. Os dados do estudante ficam só neste aparelho.</p></div></footer>
+<nav id="nav" aria-label="Principal" hidden></nav>
+<script src="questoes.js"></script><script src="questoes-elevado.js"></script><script src="geradores.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const FR={LR:['Achar a informação','LP','Volte ao texto e procure a frase que responde à pergunta. A resposta está escrita lá.'],LI:['Entender e avaliar o texto','LP','A resposta nem sempre está escrita. Junte as pistas do texto e veja qual alternativa ele sustenta.'],LL:['A língua e seus efeitos','LP','Releia a frase inteira e troque a palavra por outra. Veja o que muda no sentido.'],N:['Números','MT'],A:['Álgebra','MT'],G:['Geometria','MT'],M:['Grandezas e medidas','MT'],E:['Probabilidade e estatística','MT']};
+const fre=h=>/^\d/.test(h)?h[1]:h.startsWith('AL')?'LL':h.startsWith('LR')?'LR':'LI';
+const HAB={'5N1.2':'Valor posicional','5N1.3':'Comparar e ordenar números','5N1.8':'Representar frações','5N1.9':'Frações equivalentes','5N2.1':'Problemas de adição e subtração','5N2.2':'Problemas de multiplicação e divisão','5N2.3':'Problemas com decimais','5N2.7':'Problemas de porcentagem','5A1.2':'Padrão em sequências','5A1.5':'Igualdade com valor desconhecido','5A2.1':'Proporcionalidade','5G1.2':'Localização no plano','5G1.4':'Elementos de sólidos','5M1.3':'Perímetro e área em malha','5M2.5':'Duração de acontecimentos','5M2.6':'Problemas com dinheiro','5E1.2':'Dados em tabelas','5E2.1':'Problemas com gráficos','5E2.3':'Probabilidade','9N1.4':'Comparar e localizar números reais','9N1.10':'Fração geratriz','9N2.1':'Problemas com reais e notação científica','9N2.2':'Problemas de contagem','9N2.3':'Porcentagem','9N2.4':'Múltiplos e divisores','9A1.1':'Equação do 1º grau','9A1.3':'Padrões e expressões','9A2.1':'Escalas e proporcionalidade','9A2.3':'Sistemas do 1º grau','9A2.4':'Problemas do 2º grau','9A2.5':'Função afim','9G1.10':'Paralelas e transversal','9G2.4':'Pitágoras','9G2.5':'Semelhança','9G2.8':'Distância no plano','9M2.3':'Área','9M2.4':'Volume','9E1.5':'Média e mediana','9E2.1':'Problemas com gráficos','9E2.4':'Probabilidade de eventos'};
+const MES=['Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'];
+const LUG={5:['Largada','Pampulha','Mercado Central','Serra do Cipó','Ouro Preto','Gruta do Maquiné','Inhotim','Rio São Francisco','Mirante de Belo Horizonte'],9:['Largada','Redes e verdades','Trabalho e dinheiro','Música e periferia','Esporte e dados','Cidade em movimento','Clima e recursos','Direitos e escolhas','Depois do nono']};
+const TU={5:['5º A','5º B','5º C'],9:['9º A','9º B','9º C','9º D','9º E']};
+const META={q:60,r:10,s:1};
+const PAT=[[0,'Novato'],[200,'Explorador'],[600,'Navegador'],[1500,'Guia'],[3000,'Capitão'],[6000,'Comandante']];
+const BK=Object.fromEntries([...BANCO,...ALTO].map(q=>[q[0],q]));
+const bk=id=>/^[bc]/.test(id),el=id=>/^[cx]/.test(id);
+// memória do aparelho
+const K='emfal-operacao-saeb';let D={p:{},at:null,imp:{},fz:17},semMem=false;
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.p)D={...D,...x}}catch(e){semMem=true}
+const salva=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){semMem=true}};
+let P=D.p[D.at]||null,V='inicio',S=null,rel=null,msg='',conf='',pa=9,pt='';
+const mesK=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+const doMes=(k=mesK())=>P.mes[k]||(P.mes[k]={q:0,r:0,s:0});
+const sem=()=>Math.floor(Math.random()*1e9),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cache={};
+const quest=id=>cache[id]||(cache[id]=bk(id)?(q=>({id,ano:q[1],h:q[2],t:(el(id)?TEXTOS_ALTO:TEXTOS)[q[3]],e:esc(q[4]),o:q[5].map(esc),g:q[6],d:(q[7]||[]).map(esc),s:esc(q[8]||'')}))(BK[id]):GER.cria(id));
+const existe=id=>bk(id)?!!BK[id]:!!(el(id)?GER.alto:GER.todos)[id[1]]?.[id.split('.')[1]];
+const soma=(sk,f)=>Object.entries(sk).reduce((s,[h,[a,t]])=>f(h)?[s[0]+a,s[1]+t]:s,[0,0]);
+const pct=([a,t])=>t?Math.round(a/t*100):null;
+const sit=v=>v==null?'Sem dados':v>=75?'Consolidada':v>=60?'Atenção':'Retomar',cor=v=>v==null?'var(--line)':v>=75?'var(--g)':v>=60?'var(--al)':'var(--r)';
+// montagem das questões
+const peso=f=>{const[a,t]=soma(P.sk,h=>fre(h)==f);return 1.3-(a+1)/(t+2)};
+const lp=(n,fs,al)=>{const g={};for(const q of al?ALTO:BANCO)if(q[1]==P.ano&&fs.includes(fre(q[2])))(g[q[3]]??=[]).push(q);
+ const o=mix(Object.values(g)).map(x=>[x,x.reduce((s,q)=>s+(P.v[q[0]]||0),0)/x.length]).sort((a,b)=>a[1]-b[1]),r=[];
+ for(const[x]of o){if(r.length>=n)break;const y=[...x].sort((a,b)=>(P.v[a[0]]||0)-(P.v[b[0]]||0)).slice(0,n-r.length);r.push(...x.filter(q=>y.includes(q)).map(q=>q[0]))}return r};
+const mt=(n,fs,al)=>{const z=al?'x':'m',l=Object.keys((al?GER.alto:GER.todos)[P.ano]).map(k=>{const h=GER.cria(`${z}${P.ano}.${k}.1`).h;return[k,fre(h)]}).filter(x=>fs.includes(x[1]));let r=[],u=[];
+ while(r.length<n){if(!u.length)u=l.map(x=>[x[0],Math.random()*peso(x[1])]).sort((a,b)=>b[1]-a[1]);r.push(`${z}${P.ano}.${u.shift()[0]}.${sem()}`)}return r};
+const FL=['LR','LI','LL'],FM=['N','A','G','M','E'];
+const inicia=(tipo,ids,min)=>{S={tipo,ids,i:0,r:ids.map(()=>null),rest:min?min*60:0,min:min||0};P.s=S;rel=null;salva();V='treinar';pinta(1)};
+// figuras da tela inicial
+const serra=()=>{const W=Math.min(Math.max(innerWidth||360,320),1500),H=W<600?230:280,n=W<600?5:9,mi=new Date().getMonth(),ano=new Date().getFullYear(),at=mi==11?0:Math.max(0,Math.min(8,mi-1)),ini=n==9?0:Math.max(0,Math.min(4,at-2)),X=i=>W*(i+.55)/(n+.1),Y=x=>H*.56+Math.sin(x/W*7+.6)*H*.1-Math.sin(x/W*3)*H*.12;
+ const cr=(b,a,f,o)=>{let d=`M0 ${H}`;for(let x=0;x<=W;x+=10)d+=`L${x} ${(b+Math.sin(x/W*f+o)*a+Math.sin(x/W*f*2.7+o)*a*.35).toFixed(1)}`;return d+`L${W} ${H}Z`};
+ let fr=`M0 ${H}`;for(let x=0;x<=W;x+=8)fr+=`L${x} ${Y(x).toFixed(1)}`;fr+=`L${W} ${H}Z`;
+ let t=`<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5C6B"/><stop offset=".75" stop-color="#E08A66"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#ceu)"/><circle cx="${W*.78}" cy="${H*.42}" r="${H*.15}" fill="#F5F1E8"/><path d="${cr(H*.5,H*.07,8,1)}" fill="#6b9aa0"/><path d="${cr(H*.6,H*.06,6,3)}" fill="#3f7884"/>`;
+ let pr='';for(let i=0,x=W*.03;x<W*.97;i++){const l=10+(i*7%11),a=16+(i*37%34);pr+=`<rect x="${x.toFixed(0)}" y="${(Y(x)-a*.8).toFixed(0)}" width="${l}" height="${a+60}" fill="#1d5462"/>`;x+=l+3+(i%5==0?W*.03:0)}
+ t+=pr+`<path d="${fr}" fill="#164550"/>`;let tr='';for(let x=0;x<=W;x+=8)tr+=(x?'L':'M')+x+' '+(Y(x)+7).toFixed(1);t+=`<path d="${tr}" fill="none" stroke="#E08A66" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+ for(let k=0;k<n;k++){const i=ini+k,x=X(k),y=Y(x)+7,m=P&&P.mes[ano+'-'+(i+2)],ok=m&&m.q>=META.q&&m.r>=META.r&&m.s>=META.s,ag=i==mi-1;t+=`<path d="M${x} ${y}V${y-46}" stroke="#fff" stroke-width="3"/><path d="M${x} ${y-46}h30l-8 10 8 10h-30z" fill="${ok?'#C8613D':ag?'#F6C9B5':'#fff'}"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/><text x="${x}" y="${y+26}" text-anchor="middle" fill="#fff" font-size="15" font-weight="${ag?700:500}">${MES[i]}</text>`}
+ return`<svg viewBox="0 0 ${W} ${H*.88}" role="img" aria-label="Trilha na serra com uma bandeira para cada mês, até outubro">${t}</svg>`};
+const barra=(n,v,x)=>`<div class="bar"><span>${n}</span><b>${x??(v==null?'Sem dados':v+'%')}</b><i style="--w:${v||0}%;--c:${cor(v)}"></i></div>`;
+const T={
+inicio(){if(!P)return T.entrar();const pt=PAT.filter(x=>P.pts>=x[0]).pop(),px=PAT.find(x=>x[0]>P.pts),i=new Date().getMonth()-1,m=doMes(),n=P.err.length,den=i>=0&&i<9;
+ return`<header class="hero"><div class="band"><div class="in"><h1>Olá, ${esc(P.nome.split(' ')[0])}</h1><div class="pat"><span><b>${pt[1]}</b></span><span><b>${P.pts}</b>pontos</span></div><p>${px?`Faltam ${px[0]-P.pts} pontos para ${px[1]}.`:'Você chegou à patente mais alta.'}</p></div></div>${serra()}</header>
+ <section class="band"><div class="in duo"><div><h2>${den?'Missão de '+MES[i].toLowerCase()+': '+LUG[P.ano][i]:'Aquecimento'}</h2><p>${den?'Cumpra os três objetivos para pintar a bandeira do mês.':'As missões vão de fevereiro a outubro. Até lá, treine à vontade.'}</p>
+ ${[['Responder questões',m.q,META.q],['Refazer questões do caderno de erros',m.r,META.r],['Fazer um simulado',m.s,META.s]].map(x=>`<div class="bar"><span>${x[0]}</span><b>${Math.min(x[1],x[2])} de ${x[2]}</b><i style="--w:${Math.min(100,x[1]/x[2]*100)}%;--c:var(--y)"></i></div>`).join('')}</div>
+ <div><h2>O que fazer agora</h2>${P.s?`<div class="fb"><p>Você deixou ${P.s.tipo=='sim'?'um simulado':P.s.tipo=='alt'?'um treino elevado':'um treino'} no meio, na questão ${P.s.i+1} de ${P.s.ids.length}.</p><button class="y" data-a="volta">Continuar</button></div>`:''}
+ <div class="row"><button class="${P.s?'':'y'}" data-a="rapido">Treino de 10 questões</button>${n?`<button class="o" data-a="erros">Refazer erros (${n})</button>`:''}</div><p class="mut" style="margin-top:12px">O treino escolhe mais questões das partes em que você ainda erra.</p></div></div></section>`},
+entrar(){const l=Object.values(D.p);return`<header class="hero"><div class="band"><div class="in"><h1>Operação SAEB</h1><p>Treino da EMFAL para o Saeb 2027, no 5º e no 9º ano. Uma missão por mês, até a prova.</p></div></div>${serra()}</header>
+ <section class="band"><div class="in duo">${l.length?`<div><h2>Quem vai treinar?</h2>${l.map(p=>`<div class="li"><span><b>${esc(p.nome)}</b><br><span class="mut">${esc(p.turma)}</span></span><button data-a="entra" data-v="${esc(p.id)}">Entrar</button></div>`).join('')}</div>`:''}
+ <form id="novo"><h2>${l.length?'Outro estudante':'Comece aqui'}</h2><fieldset class="seg"><label><input type="radio" name="ano" id="a5" value="5" required><span>5º ano</span></label><label><input type="radio" name="ano" id="a9" value="9"><span>9º ano</span></label></fieldset>
+ <label>Primeiro nome e inicial do sobrenome<input id="fn" maxlength="30" required autocomplete="off"></label><label>Turma<select id="ft" required><option value="">Escolha primeiro o ano</option></select></label><button class="y">Entrar na operação</button></form></div>
+ <div class="in"><p style="margin-top:20px"><button class="t" data-a="ir" data-v="professor">Sou professor ou professora</button></p>${semMem?'<p class="fb">Este navegador não está guardando os dados. O progresso será perdido ao fechar a página.</p>':''}</div></section>`},
+treinar(){if(!P)return T.entrar();if(S)return T.quiz();if(rel)return T.rel();const c=P.ano==5?[22,150]:[26,180];
+ return`<section class="band"><div class="in"><h1>Treinar</h1><div class="fb"><h2>Nível elevado</h2><p>Problemas de várias etapas e textos que pedem mais raciocínio. Tenha papel e lápis. Cada acerto vale o dobro.</p><div class="row"><button class="y" data-a="alto" data-v="mt">Matemática</button><button class="y" data-a="alto" data-v="lp">Língua Portuguesa</button><button class="o" data-a="alto" data-v="mi">Misto</button></div></div><div class="duo"><div><h2>Treino por tema</h2><p>São 8 questões, com explicação logo depois da resposta.</p>${Object.entries(FR).map(([k,f],i)=>`${i==0?'<h3>Língua Portuguesa</h3>':i==3?'<h3 style="margin-top:18px">Matemática</h3>':''}<button class="fr" data-a="tema" data-v="${k}">${barra(f[0],pct(soma(P.sk,h=>fre(h)==k)))}</button>`).join('')}</div>
+ <div><h2>Simulado</h2>${P.s?.tipo=='sim'?`<div class="fb"><p>Há um simulado em andamento. Começar outro apaga esse.</p><button class="y" data-a="volta">Continuar o simulado</button></div>`:''}<p>Sem ajuda durante a prova. O resultado sai no fim, com a resolução de cada questão.</p>
+ <div class="li"><span><b>Completo</b><br>${c[0]} de Língua Portuguesa e ${c[0]} de Matemática, em ${P.ano==5?'2h30':'3h'}</span><button data-a="sim" data-v="1">Começar</button></div><div class="li"><span><b>Meio simulado</b><br>${c[0]/2} de cada, em ${P.ano==5?'1h15':'1h30'}</span><button data-a="sim" data-v="2">Começar</button></div>
+ <h2 style="margin-top:28px">Treino misto</h2><p>São 5 de cada componente, com mais questões do que você erra.</p><button class="y" data-a="rapido">Começar</button></div></div></div></section>`},
+quiz(){const q=quest(S.ids[S.i]),rs=S.r[S.i],tr=S.tipo!='sim',fb=tr&&rs!=null,n=S.ids.length,ok=rs===q.g,tx=q.t?.split('\n'),tit=tx&&tx.length>1&&tx[0].length<90?tx.shift():'';
+ return`<div class="prog" role="progressbar" aria-label="Progresso" aria-valuemax="${n}" aria-valuenow="${S.i+1}"><i style="--w:${(S.i+1)/n*100}%"></i></div><section class="band"><div class="in"><div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="row"><b>Questão ${S.i+1} de ${n}</b>${el(q.id)?'<span class="selo">Nível elevado</span>':''}</span><span class="row">${tr?'':`<b id="tempo" role="timer">${tempo()}</b>`}<button class="o" data-a="fz" aria-label="Mudar tamanho da letra">A+</button>${tr&&'speechSynthesis'in window?'<button class="o" data-a="ouvir">Ouvir</button>':''}<button class="o" data-a="sair">Pausar</button></span></div>
+ <div class="${q.t?'duo':''}">${q.t?`<div class="txt">${tit?`<b>${esc(tit)}</b>`:''}${esc(tx.join('\n'))}</div>`:''}<div style="max-width:640px"><p class="en">${q.e}</p>${q.f||''}
+ ${q.o.map((o,i)=>`<button class="op ${fb?i==q.g?'ok':i==rs?'no':'':''}" data-a="resp" data-v="${i}" aria-pressed="${rs===i}" ${fb?'disabled':''}><b>${'ABCD'[i]}</b><span>${o}</span>${fb?i==q.g?'<em>Certa</em>':i==rs?'<em>Sua resposta</em>':'':''}</button>`).join('')}
+ ${fb?`<div class="fb" role="status"><h3>${ok?'Certo':'Ainda não'}</h3>${ok?'':`<p>${q.d[rs]||FR[fre(q.h)][2]||''}</p>`}${q.s?`<p>${q.s}</p>`:''}${ok||S.tipo=='err'?'':'<p class="mut">Ela foi para o seu caderno de erros.</p>'}</div><button class="y" data-a="prox">${S.i+1<n?'Próxima':'Ver resultado'}</button>`:''}
+ ${tr?'':`<div class="row"><button class="o" data-a="vai" data-v="${S.i-1}" ${S.i?'':'disabled'}>Anterior</button><button data-a="vai" data-v="${S.i+1}" ${S.i+1<n?'':'disabled'}>Próxima</button></div>
+ <h3 style="margin-top:24px">Todas as questões</h3><div class="nums">${S.ids.map((_,i)=>`<button data-a="vai" data-v="${i}" class="${S.r[i]!=null?'f':''} ${i==S.i?'at':''}" aria-label="Questão ${i+1}, ${S.r[i]!=null?'respondida':'em branco'}">${i+1}</button>`).join('')}</div>
+ ${conf=='ent'?`<div class="fb"><p>${S.r.filter(x=>x==null).length} questões em branco. Depois de entregar, não dá para mudar.</p><div class="row"><button class="y" data-a="entrega">Entregar agora</button><button class="o" data-a="nao">Voltar à prova</button></div></div>`:'<button class="o" data-a="pedeent">Entregar a prova</button>'}`}</div></div></div></section>`},
+rel(){const a=rel.ids.filter((x,i)=>quest(x).g===rel.r[i]).length,n=rel.ids.length,sk={};rel.ids.forEach((x,i)=>{const q=quest(x),f=fre(q.h);sk[f]??=[0,0];sk[f][1]++;if(q.g===rel.r[i])sk[f][0]++});const er=rel.ids.map((x,i)=>[quest(x),rel.r[i],i]).filter(x=>x[0].g!==x[1]);
+ return`<section class="band"><div class="in"><h1>${rel.tipo=='sim'?'Resultado do simulado':rel.tipo=='alt'?'Treino elevado concluído':'Treino concluído'}</h1><div class="duo"><div><div class="big">${a}/${n}</div><p style="margin-top:12px">Você ganhou ${rel.g} pontos.${er.length?` ${er.length==1?'Uma questão ficou':er.length+' questões ficaram'} no caderno de erros. Refazer vale mais pontos do que acertar de primeira.`:''}</p><div class="row"><button class="y" data-a="${P.err.length?'erros':rel.tipo=='alt'?'alto':'rapido'}">${P.err.length?'Refazer erros':'Novo treino'}</button><button class="o" data-a="ir" data-v="inicio">Início</button></div></div><div>${Object.keys(FR).filter(k=>sk[k]).map(k=>barra(FR[k][0],pct(sk[k]),sk[k].join(' de '))).join('')}</div></div>
+ ${rel.tipo=='sim'&&er.length?`<h2 style="margin-top:28px">Resolução do que você errou</h2>${er.map(([q,r,i])=>`<div class="li"><div style="flex:1 1 100%"><b>Questão ${i+1}</b><p>${q.e}</p>${q.f||''}<p>${r==null?'Em branco.':'Você marcou: '+q.o[r]} <b class="st">Certa: ${q.o[q.g]}</b></p><p>${q.d[r]||(q.s?'':FR[fre(q.h)][2])} ${q.s}</p></div></div>`).join('')}`:''}</div></section>`},
+caderno(){if(!P)return T.entrar();const g={};for(const x of P.err)(g[fre(quest(x).h)]??=[]).push(x);return`<section class="band"><div class="in"><h1>Caderno de erros</h1>${P.err.length?`<p>Cada questão sai daqui quando você acerta. Em Matemática, os números mudam a cada tentativa.</p><button class="y" data-a="erros">Refazer até 8 agora</button><div style="margin-top:20px">${Object.keys(FR).filter(k=>g[k]).map(k=>`<div class="li"><span><b>${FR[k][0]}</b><br><span class="mut">${g[k].length} ${g[k].length==1?'questão':'questões'}</span></span><button class="o" data-a="erros" data-v="${k}">Refazer</button></div>`).join('')}</div>`:`<p>Nenhuma questão guardada. O que você errar nos treinos e simulados aparece aqui.</p><button class="y" data-a="rapido">Fazer um treino</button>`}</div></section>`},
+mapa(){if(!P)return T.entrar();const tot=soma(P.sk,()=>1),te=soma(P.el,()=>1);return`<section class="band"><div class="in"><h1>Meu mapa</h1><div class="duo"><div><div class="big">${pct(tot)??0}%</div><p>de acerto em ${tot[1]} respostas.</p>${te[1]?`<p><b>Nível elevado:</b> ${te[0]} de ${te[1]}, ou ${pct(te)}%.</p>`:'<p>Você ainda não treinou no nível elevado.</p>'}<h2 style="margin-top:22px">Simulados</h2>${P.sim.length?P.sim.slice(-8).reverse().map(x=>`<div class="li"><span>${esc(x.d)}</span><b>${x.a} de ${x.n}</b></div>`).join(''):'<p>Você ainda não fez simulado.</p>'}</div><div>${Object.entries(FR).map(([k,f])=>barra(f[0],pct(soma(P.sk,h=>fre(h)==k)))).join('')}</div></div>
+ <h2 style="margin-top:28px">Enviar para o professor</h2><p>Copie o código e cole onde seu professor pediu. Ele leva seu nome, sua turma e seus acertos por habilidade.</p><textarea id="cod" rows="3" readonly aria-label="Código do resultado">${codigo()}</textarea><div class="row" style="margin-top:10px"><button data-a="copia" data-v="cod">Copiar código</button><button class="o" data-a="troca">Trocar de estudante</button><span role="status">${esc(msg)}</span></div></div></section>`},
+professor(){const l=todosP().filter(p=>p.ano==pa),ts=[...new Set(l.map(p=>p.turma))].sort(),x=l.filter(p=>!pt||p.turma==pt),sk={};for(const p of x)for(const h in p.sk){sk[h]??=[0,0];sk[h][0]+=p.sk[h][0];sk[h][1]+=p.sk[h][1]}
+ const hs=Object.entries(sk).map(([h,v])=>[h,v,pct(v)]).sort((a,b)=>a[2]-b[2]);
+ return`<section class="band"><div class="in"><h1>Painel da turma</h1><div class="duo"><div><fieldset class="seg">${[5,9].map(a=>`<label><input type="radio" name="pa" id="pa${a}" value="${a}" ${pa==a?'checked':''}><span>${a}º ano</span></label>`).join('')}</fieldset><label>Turma<select id="pt"><option value="">Todas</option>${ts.map(t=>`<option ${t==pt?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
+ <div><label>Códigos dos estudantes, um por linha<textarea id="imp" rows="3" placeholder="Cole aqui"></textarea></label><button data-a="importa">Adicionar ao painel</button> <span role="status">${esc(msg)}</span></div></div>
+ ${x.length?`<h2 style="margin-top:28px">Habilidades, da que mais precisa de retomada para a mais consolidada</h2>${hs.map(([h,v,q])=>`<div class="bar"><span><b>${/^\d/.test(h)?h:'LP '+h}</b> ${HAB[h]||FR[fre(h)][0]}</span><span class="st">${q}% ${v[1]<10?'(poucas respostas)':sit(q)}</span><i style="--w:${q}%;--c:${cor(q)}"></i></div>`).join('')||'<p>Ninguém respondeu ainda.</p>'}<p class="mut">75% ou mais: consolidada. De 60% a 74%: atenção. Abaixo de 60%: retomar. O nível elevado não entra nesta conta.</p>
+ <h2 style="margin-top:28px">Estudantes (${x.length})</h2>${x.map(p=>{const s=soma(p.sk,()=>1),pr=Object.keys(FR).map(k=>[k,soma(p.sk,h=>fre(h)==k)]).filter(z=>z[1][1]>=3).sort((a,b)=>pct(a[1])-pct(b[1]))[0],e=soma(p.el,()=>1);return`<div class="li"><span><b>${esc(p.nome)}</b>, ${esc(p.turma)}<br><span class="mut">${s[1]} respostas${pr?'. Mais dificuldade em '+FR[pr[0]][0].toLowerCase():''}${e[1]?`. Nível elevado: ${pct(e)}% em ${e[1]}`:''}</span></span><b>${pct(s)??0}%</b>${conf==p.id?`<button class="o" data-a="apaga" data-v="${esc(p.id)}">Confirmar: apagar tudo</button>`:`<button class="t" data-a="pedeap" data-v="${esc(p.id)}">Apagar</button>`}</div>`}).join('')}
+ <div class="row" style="margin-top:16px"><button data-a="planilha">Copiar para planilha</button><span class="mut">Cole no Google Planilhas ou no Excel.</span></div>`:'<p style="margin-top:24px">Nenhum estudante deste ano no painel. Aparecem aqui quem treinou neste aparelho e quem enviou o código.</p>'}
+ ${P?'':'<p style="margin-top:20px"><button class="t" data-a="ir" data-v="inicio">Voltar à entrada</button></p>'}</div></section>`}
+};
+const todosP=()=>[...Object.values(D.p),...Object.values(D.imp).filter(x=>!D.p[x.id])];
+const codigo=()=>'OS2.'+btoa(unescape(encodeURIComponent(JSON.stringify([P.id,P.nome,P.turma,P.ano,P.sk,P.el]))));
+const le=c=>{try{if(!c.startsWith('OS2.'))return;const[id,nome,turma,ano,sk,el]=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(![5,9].includes(ano)||!/^[a-z0-9]{4,20}$/.test(id))return;const lim=o=>{const s={};for(const h in o||{}){const[a,t]=o[h].map(Number);if(/^[0-9A-Z.]{2,7}$/.test(h)&&t>0&&a>=0&&a<=t)s[h]=[a,t]}return s};return{id,nome:String(nome).slice(0,30),turma:String(turma).slice(0,12),ano,sk:lim(sk),el:lim(el)}}catch(e){}};
+const tempo=()=>{const s=Math.max(0,Math.round(S.rest));return`${Math.floor(s/3600)}h${String(Math.floor(s/60)%60).padStart(2,'0')}min${String(s%60).padStart(2,'0')}`};
+const pinta=topo=>{app.innerHTML=(T[V]||T.inicio)();const nv=$('#nav');nv.hidden=!P||V=='treinar'&&!!S;nv.innerHTML=[['inicio','Início'],['treinar','Treinar'],['caderno','Caderno'],['mapa','Meu mapa'],['professor','Professor']].map(x=>`<button data-a="ir" data-v="${x[0]}" ${V==x[0]?'aria-current="page"':''}>${x[1]}</button>`).join('');document.documentElement.style.setProperty('--fz',D.fz+'px');if(topo)scrollTo(0,0);window.claude?.hot?.snapshot?.(()=>({V,pa,pt}))};
+const conta=(id,certo)=>{const q=quest(id),k=el(id)?P.el:P.sk;k[q.h]??=[0,0];k[q.h][1]++;if(certo)k[q.h][0]++;if(bk(id))P.v[id]=(P.v[id]||0)+1;doMes().q++};
+const guarda=id=>{const k=bk(id)?id:id.split('.').slice(0,2).join('.');if(!P.err.some(x=>x===k||x.startsWith(k+'.')))P.err.push(id);P.err=P.err.slice(-80)};
+const tira=id=>{const k=bk(id)?id:id.split('.').slice(0,2).join('.');P.err=P.err.filter(x=>x!==k&&!x.startsWith(k+'.'))};
+const fecha=()=>{let g=S.pts||0;if(S.tipo=='sim'){let a=0;S.ids.forEach((x,i)=>{if(S.r[i]==null){guarda(x);return}const c=quest(x).g===S.r[i];conta(x,c);c?a++:guarda(x)});g=a*10+(S.ids.length>30?100:50);P.pts+=g;if(S.r.some(x=>x!=null)){doMes().s++;P.sim.push({d:new Date().toLocaleDateString('pt-BR'),a,n:S.ids.length})}}rel={...S,g};S=null;P.s=null;conf='';salva();pinta(1)};
+const copia=async(t,ok)=>{try{await navigator.clipboard.writeText(t);msg=ok}catch(e){msg='Não foi possível copiar. Selecione o texto e copie.'}pinta();msg=''};
+const A={
+ir(v){msg='';conf='';rel=null;V=v;if(v=='professor'&&P)pa=P.ano;try{history.replaceState(null,'','#'+v)}catch(e){}pinta(1)},
+entra(v){D.at=v;P=D.p[v];S=null;rel=null;V='inicio';salva();pinta(1)},troca(){D.at=null;P=null;S=null;rel=null;V='inicio';salva();pinta(1)},
+rapido(){inicia('tr',[...lp(5,FL.sort((a,b)=>peso(b)-peso(a)).slice(0,2)),...mt(5,FM)])},alto(v){inicia('alt',v=='lp'?lp(8,FL,1):v=='mt'?mt(8,FM,1):[...lp(4,FL,1),...mt(6,FM,1)])},tema(v){inicia('tr',FL.includes(v)?lp(8,[v]):mt(8,[v]))},
+sim(v){const n=(P.ano==5?22:26)/v;inicia('sim',[...lp(n,FL),...mt(n,FM)],(P.ano==5?150:180)/v)},
+erros(v){const l=mix(P.err.filter(x=>!v||fre(quest(x).h)==v)).slice(0,8).map(x=>bk(x)?x:x.split('.').slice(0,2).join('.')+'.'+sem());if(l.length)inicia('err',l)},
+volta(){S=P.s;rel=null;V='treinar';pinta(1)},sair(){S=null;window.speechSynthesis?.cancel();V='inicio';salva();pinta(1)},
+resp(v){v=+v;if(S.tipo!='sim'){if(S.r[S.i]!=null)return;const id=S.ids[S.i],c=quest(id).g===v,g=c?(S.tipo=='err'?15:10)*(el(id)?2:1):2;conta(id,c);if(S.tipo=='err')doMes().r++;c?S.tipo=='err'&&tira(id):guarda(id);P.pts+=g;S.pts=(S.pts||0)+g}S.r[S.i]=v;salva();pinta();if(S.tipo!='sim')$('.fb')?.scrollIntoView({block:'nearest'})},
+prox(){if(S.i+1<S.ids.length){S.i++;salva();pinta(1)}else fecha()},vai(v){S.i=Math.max(0,Math.min(S.ids.length-1,+v));conf='';salva();pinta(1)},
+pedeent(){conf='ent';pinta()},nao(){conf='';pinta()},entrega(){fecha()},
+fz(){D.fz=D.fz>=23?17:D.fz+3;salva();pinta()},
+ouvir(){const q=quest(S.ids[S.i]),d=document.createElement('div');d.innerHTML=q.e+'. '+q.o.map((o,i)=>'Alternativa '+'ABCD'[i]+': '+o).join('. ');const u=new SpeechSynthesisUtterance((q.t?q.t+'. ':'')+d.textContent);u.lang='pt-BR';u.rate=.95;const on=speechSynthesis.speaking;speechSynthesis.cancel();if(!on)speechSynthesis.speak(u)},
+copia(v){copia($('#'+v).value,'Código copiado.')},
+importa(){let n=0,r=0;for(const c of $('#imp').value.split(/\s+/).filter(Boolean)){const p=le(c);if(p){D.imp[p.id]=p;pa=p.ano;pt='';n++}else r++}msg=n||r?`${n} adicionado${n==1?'':'s'}${r?`, ${r} com erro`:''}.`:'Cole pelo menos um código.';salva();pinta();msg=''},
+pedeap(v){conf=v;pinta()},apaga(v){delete D.p[v];delete D.imp[v];if(D.at==v){D.at=null;P=null;S=null}conf='';salva();pinta()},
+planilha(){const l=todosP().filter(p=>p.ano==pa&&(!pt||p.turma==pt)),hs=[...new Set(l.flatMap(p=>Object.keys(p.sk)))].sort(),lim=s=>String(s).replace(/[\t\n]/g,' ').replace(/^[=+\-@]/,"'$&");copia([['Estudante','Turma','Respostas','% de acerto','Respostas (elevado)','% (elevado)',...hs.map(h=>/^\d/.test(h)?h:'LP '+h)],...l.map(p=>{const s=soma(p.sk,()=>1),e=soma(p.el,()=>1);return[lim(p.nome),lim(p.turma),s[1],pct(s)??'',e[1],pct(e)??'',...hs.map(h=>p.sk[h]?pct(p.sk[h]):'')]})].map(x=>x.join('\t')).join('\n'),'Planilha copiada.')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!='novo')return;const id=(Date.now().toString(36)+sem().toString(36)).slice(0,18);D.p[id]={id,nome:$('#fn').value.trim()||'Estudante',turma:$('#ft').value,ano:+$('#novo [name=ano]:checked').value,sk:{},el:{},v:{},err:[],mes:{},sim:[],pts:0,s:null};A.entra(id)});
+document.addEventListener('change',e=>{if(e.target.name=='ano'){$('#ft').innerHTML='<option value="">Escolha</option>'+TU[e.target.value].map(x=>`<option value="${x}">${x}${/D|E/.test(x)?', Toca da Raposa':''}</option>`).join('')}if(e.target.name=='pa'){pa=+e.target.value;pt='';pinta()}if(e.target.id=='pt'){pt=e.target.value;pinta()}});
+let tk=Date.now();setInterval(()=>{const n=Date.now(),d=(n-tk)/1000;tk=n;if(S?.tipo=='sim'&&V=='treinar'){S.rest-=Math.min(d,90);if(S.rest<=0)return fecha();const t=$('#tempo');if(t)t.textContent=tempo();if(Math.round(S.rest)%10==0)salva()}},1000);
+let rw=innerWidth;addEventListener('resize',()=>{if(V=='inicio'&&P&&Math.abs(innerWidth-rw)>40){rw=innerWidth;pinta()}});
+// descarta questões que não existem mais em uma versão nova do banco
+for(const p of [...Object.values(D.p),...Object.values(D.imp)])p.el??={};
+for(const p of Object.values(D.p)){p.err=p.err.filter(existe);if(p.s&&!p.s.ids.every(existe))p.s=null}
+const abre=d=>{V=d?.V||(T[location.hash.slice(1)]&&!['quiz','rel','entrar'].includes(location.hash.slice(1))?location.hash.slice(1):'inicio');pa=d?.pa||P?.ano||9;pt=d?.pt||'';if(V=='treinar'&&P?.s)S=P.s;pinta()};
+const hot=window.claude?.hot;hot?.ready?hot.ready(abre):abre(hot?.data);
+if(location.hostname.endsWith('github.io'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script></body></html>
